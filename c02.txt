@@ -1,0 +1,37 @@
+1. Write a paramterized UPDATE that changes assignee status to 'ASSIGNED', increments version and reports whether update happened (assume postgreSQL)
+
+UPDATE tickets
+SET
+    assignee_id = $1,
+    status = 'ASSIGNED',
+    version = version + 1
+WHERE
+    id = $2
+    AND tenant_id = $3
+    AND status = 'OPEN'
+    AND version = $4
+RETURNING id;
+
+-----------------------------------------------------------
+
+2. Explain validation/authorization, successful JSON, stale or already-assigned response, missing/other-tenant response and how design prevents two clients both winning
+
+- Validation: 
+Validation means checking whether the data is correct before passing further in validation we can check various like data type, constraint, regex (for email pattern matching), etc.
+
+- Authorization:
+Authorization means checking whether the user has permission to access that data.
+for example: the manager route should only be accessed by mananger so can do one thing make a middleware which give permission according to roles to that particular route. such that unauthorized access will be blocked in middleware itself
+
+- Successful JSON:
+The JSON stands for 'Javascript Object Notation' it is used mostly to store data and transport data (for example in HTTP request/respose)
+a successful JSON means it a collection key value pair which is enclosed in curly braces {}, the keys should be unique and the values can be another object (array, json, etc) or a atomic single value like integer or string
+
+- stale or already assinged response
+stale or already assigned response means which is old and not updated ones with the backend or database
+
+- missing/other tenant response
+the missing response is the respose which has no value and other-tenant response means it is reponse from other user it can be occur if we dont have userId/tenantId in the sql query
+
+- how design prevents two clients both winning
+we can make a unique contraint on win and if someone try to modify entry as win if it has already a winner it will throw and error 

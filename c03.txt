@@ -1,0 +1,33 @@
+MCP - Model Context Protocols
+It is standard for writing tools to an ai agent or LLM. 
+for example: pdf reader tool, web crawlers tool, etc
+
+For this particular Question,
+
+
+We have to design 3 tools
+
+1. 2 read capabilities
+In these tools we have to first validate that the user is authenticated and authorized to access this data, and then read the data and send it to llm.
+we can use fastmcp to make a mcp server and connect with the ai agent using the http or input/output tool of the machine.
+
+2. one narrowly scoped mutation with argument fields.
+for this tool we authenticate and authorize the user check if data belong or does user has access to it. and then with human in the loop (take permission from user) if data mutation is critical.
+
+
+-----------------------------
+
+- Validation: 
+Validation means checking whether the data is correct before passing further in validation we can check various like data type, constraint, regex (for email pattern matching), etc.
+
+- Authorization:
+Authorization means checking whether the user has permission to access that data.
+for example: the manager route should only be accessed by mananger so can do one thing make a middleware which give permission according to roles to that particular route. such that unauthorized access will be blocked in middleware itself
+
+- user confirmation: for every critical mutation we need to take permission from user (human in the loop). and then only moves forward.
+
+- handling conflicting updates:
+for this we usually take permission from the user in this case.
+
+- why LLM should not be final authority for mutation.??
+becuase the llm can make mistakes and critical things permission should be from user and the final approval should be taken from the developer becuase the llm can may have limited context with surrounding things 
